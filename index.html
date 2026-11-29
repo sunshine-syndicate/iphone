@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1
 .scr.on{display:block}
 #scene{position:fixed;inset:0;width:100%;height:100%;transition:filter 1s}
 body.menu #scene{filter:blur(3px) brightness(.55) saturate(1.2)}
-.palm{transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+.palm{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
 @keyframes sway{to{transform:rotate(2.5deg)}}
 .logo{position:absolute;left:0;right:0;top:9vh;text-align:center;pointer-events:none}
 .logo .a{font:clamp(44px,13vw,86px)/.9 Bungee,Impact,sans-serif;letter-spacing:1px;background:linear-gradient(180deg,#fff6c9 0%,var(--sun) 45%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2b0b3f) drop-shadow(0 0 18px rgba(255,61,139,.55))}
@@ -110,9 +110,9 @@ input[type=range]{width:46%;accent-color:var(--pink);height:28px}
 <rect y="528" width="400" height="272" fill="url(#sea)"/>
 <g id="refl" fill="#ffd27a" opacity=".55"></g>
 <path d="M0 640 q120 -30 260 -10 q90 12 140 -6 v176 h-400z" fill="#12051e"/>
-<g class="palm" transform="translate(52 690) scale(1.25)"><use href="#pt"/></g>
-<g class="palm" style="animation-delay:-2s" transform="translate(110 660) scale(.85)"><use href="#pt"/></g>
-<g class="palm" style="animation-delay:-4s" transform="translate(352 700) scale(-1.4 1.4)"><use href="#pt"/></g>
+<g transform="translate(52 690) scale(1.25)"><g class="palm"><use href="#pt"/></g></g>
+<g transform="translate(110 660) scale(.85)"><g class="palm" style="animation-delay:-2s"><use href="#pt"/></g></g>
+<g transform="translate(352 700) scale(-1.4 1.4)"><g class="palm" style="animation-delay:-4s"><use href="#pt"/></g></g>
 </svg>
 
 <section id="splash" class="scr on">
