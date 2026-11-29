@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1a0b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Sunshine Syndicate</title>
+<meta name="apple-mobile-web-app-title" content="Sunshine">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Yellowtail&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lauter Neon-Abend, Spiel-Startbildschirm, kein Erklärtext
+   IDEA: Titelbildschirm eines Open-World-Spiels auf dem Handy
+   PICTURE: Sonnenuntergang über Küstenstadt mit Palmen, Wasser, Skyline
+   COLOUR and TYPE: Nachtviolett, Sonnenorange, Pink-Akzent; Bungee + Yellowtail + Barlow Condensed
+   LAYOUT: Vollbild-Szene, Logo oben, Ladebalken unten; Menü als Liste links, Einstellungen als Bottom-Sheet */
+:root{color-scheme:dark;--bg:#1a0b2e;--ink:#fff4e8;--pink:#ff3d8b;--sun:#ffb03a;--teal:#32f0d0;--dim:rgba(255,244,232,.62)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.4 "Barlow Condensed",system-ui,sans-serif;overflow:hidden}
+.scr{position:fixed;inset:0;display:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.scr.on{display:block}
+#scene{position:fixed;inset:0;width:100%;height:100%;transition:filter 1s}
+body.menu #scene{filter:blur(3px) brightness(.55) saturate(1.2)}
+.palm{transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(2.5deg)}}
+.logo{position:absolute;left:0;right:0;top:9vh;text-align:center;pointer-events:none}
+.logo .a{font:clamp(44px,13vw,86px)/.9 Bungee,Impact,sans-serif;letter-spacing:1px;background:linear-gradient(180deg,#fff6c9 0%,var(--sun) 45%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2b0b3f) drop-shadow(0 0 18px rgba(255,61,139,.55))}
+.logo .b{font:clamp(40px,12vw,76px)/1 Yellowtail,cursive;color:var(--teal);margin-top:-6px;text-shadow:0 0 12px var(--teal),0 0 28px rgba(50,240,208,.6);transform:rotate(-6deg)}
+.logo .c{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;letter-spacing:.3em;padding:3px 10px;border:2px solid var(--ink);border-radius:4px}
+.load{position:absolute;left:7vw;right:7vw;bottom:calc(7vh + env(safe-area-inset-bottom))}
+.tip{min-height:48px;font-size:17px;color:var(--ink);text-shadow:0 2px 6px #000;margin-bottom:16px;transition:opacity .5s}
+.tip b{color:var(--sun);font-weight:700}
+.bar{height:10px;border-radius:5px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--sun));box-shadow:0 0 14px var(--pink)}
+.row{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:15px;color:var(--dim);text-shadow:0 1px 4px #000}
+#pct{font-weight:700;color:var(--ink);padding:6px 0 6px 20px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--sun);border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+#splash{display:flex;align-items:flex-end;justify-content:center;padding-bottom:12vh}
+.press{font:700 22px "Barlow Condensed";letter-spacing:.2em;text-transform:uppercase;animation:blink 1.4s ease-in-out infinite;text-shadow:0 2px 8px #000}
+@keyframes blink{50%{opacity:.25}}
+.mhead{position:absolute;top:calc(5vh + env(safe-area-inset-top));left:7vw;right:7vw;display:flex;align-items:center;justify-content:space-between}
+.mhead .a{font:30px/1 Bungee;background:linear-gradient(180deg,#fff6c9,var(--sun) 50%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mhead .b{font:26px/1 Yellowtail;color:var(--teal);text-shadow:0 0 10px var(--teal)}
+.prof{font-size:14px;text-align:right;color:var(--dim)}.prof b{display:block;color:var(--ink);font-size:17px}
+nav{position:absolute;left:7vw;right:7vw;top:22vh;display:flex;flex-direction:column;gap:6px}
+nav button{all:unset;cursor:pointer;font:700 clamp(28px,8.5vw,40px)/1.1 "Barlow Condensed";text-transform:uppercase;padding:8px 0 8px 14px;border-left:4px solid transparent;color:var(--ink);text-shadow:0 2px 10px #000;transition:.15s}
+nav button:active,nav button:focus-visible{border-left-color:var(--pink);color:var(--sun);transform:translateX(6px)}
+nav button.big{font-size:clamp(36px,11vw,52px);color:var(--sun)}
+nav button.off{color:rgba(255,244,232,.35)}
+nav small{display:block;font-size:15px;font-weight:500;text-transform:none;color:var(--dim)}
+.foot{position:absolute;left:7vw;right:7vw;bottom:calc(4vh + env(safe-area-inset-bottom));display:flex;justify-content:space-between;font-size:14px;color:var(--dim)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);margin-right:6px}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:rgba(22,8,38,.97);border-top:3px solid var(--pink);border-radius:18px 18px 0 0;padding:18px 7vw calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;z-index:5}
+.sheet.on{transform:none}
+.sheet h2{font:26px Bungee;margin:0 0 12px;color:var(--sun)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.opt span{font-size:19px}
+.seg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.seg button{all:unset;cursor:pointer;padding:8px 11px;min-height:28px;border-radius:6px;background:rgba(255,255,255,.08);font-weight:700;font-size:15px}
+.seg button.sel{background:var(--pink);color:#fff}
+input[type=range]{width:46%;accent-color:var(--pink);height:28px}
+.tg{all:unset;cursor:pointer;width:52px;height:30px;border-radius:15px;background:rgba(255,255,255,.18);position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tg.sel{background:var(--teal)}.tg.sel::after{left:26px}
+.close{all:unset;cursor:pointer;display:block;text-align:center;margin-top:18px;padding:14px;border-radius:10px;background:var(--pink);font:700 20px "Barlow Condensed";text-transform:uppercase;letter-spacing:.1em}
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.char{all:unset;cursor:pointer;padding:14px;border-radius:12px;background:rgba(255,255,255,.07);border:2px solid transparent}
+.char.sel{border-color:var(--teal)}
+.char b{display:block;font-size:22px}.char em{font-style:normal;color:var(--dim);font-size:15px}
+.toast{position:fixed;left:50%;top:14vh;transform:translateX(-50%);background:rgba(0,0,0,.8);padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;z-index:9;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+#prank{background:#000;z-index:10;overflow:hidden}
+#prank .msg{position:absolute;top:calc(8vh + env(safe-area-inset-top));left:0;right:0;text-align:center;font:clamp(34px,10vw,60px)/1 Bungee;color:var(--sun);text-shadow:0 0 20px var(--pink);opacity:0;transition:opacity .4s}
+#prank.go .msg{opacity:1}
+#prank .start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--dim)}
+#prank.go .start{display:none}
+#hand{position:absolute;left:50%;bottom:0;width:min(78vw,52vh);transform:translate(-50%,110%)}
+#prank.go #hand{animation:up .7s cubic-bezier(.2,1.6,.4,1) forwards,shake .18s .8s ease-in-out infinite alternate}
+@keyframes up{to{transform:translate(-50%,6%)}}
+@keyframes shake{from{transform:translate(-50%,6%) rotate(-3deg)}to{transform:translate(-50%,4%) rotate(3deg)}}
+#prank.go{animation:flash .5s steps(2) 3}
+@keyframes flash{50%{background:#3a0a22}}
+#again{position:absolute;bottom:calc(3vh + env(safe-area-inset-bottom));right:5vw;all:unset;position:absolute;cursor:pointer;padding:10px 16px;border-radius:8px;background:rgba(255,255,255,.12);font-weight:700;opacity:0;transition:opacity .5s 4s;z-index:2}
+#prank.go #again{opacity:1}
+@media (prefers-reduced-motion:reduce){.palm,.press{animation:none}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b2e"/><stop offset=".35" stop-color="#5b1a63"/><stop offset=".55" stop-color="#e2416e"/><stop offset=".66" stop-color="#ffa24a"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".6" stop-color="#ffb03a"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a6a"/><stop offset=".25" stop-color="#6b2470"/><stop offset="1" stop-color="#14072a"/></linearGradient>
+<clipPath id="sc"><circle cx="200" cy="470" r="120"/></clipPath>
+<g id="pt"><path d="M0 0 q4 -90 -6 -190" stroke="#14061f" stroke-width="9" fill="none" stroke-linecap="round"/>
+<g fill="#14061f" transform="translate(-6 -190)"><path d="M0 0 q-50 -10 -85 25 q40 -15 85 -25z"/><path d="M0 0 q50 -12 88 22 q-42 -12 -88 -22z"/><path d="M0 0 q-30 -40 -75 -40 q38 10 75 40z"/><path d="M0 0 q32 -42 78 -36 q-40 8 -78 36z"/><path d="M0 0 q-8 -45 -2 -70 q12 30 2 70z"/><path d="M0 0 q-40 20 -55 65 q10 -40 55 -65z"/><path d="M0 0 q40 20 52 62 q-12 -38 -52 -62z"/></g></g>
+</defs>
+<rect width="400" height="800" fill="url(#sky)"/>
+<g id="stars"></g>
+<g clip-path="url(#sc)"><rect x="80" y="350" width="240" height="180" fill="url(#sun)"/><g id="stripes" fill="#e2416e"></g></g>
+<g id="sky2" fill="#2a0c3a"></g>
+<g id="sky1" fill="#1d0830"></g>
+<rect y="528" width="400" height="272" fill="url(#sea)"/>
+<g id="refl" fill="#ffd27a" opacity=".55"></g>
+<path d="M0 640 q120 -30 260 -10 q90 12 140 -6 v176 h-400z" fill="#12051e"/>
+<g class="palm" transform="translate(52 690) scale(1.25)"><use href="#pt"/></g>
+<g class="palm" style="animation-delay:-2s" transform="translate(110 660) scale(.85)"><use href="#pt"/></g>
+<g class="palm" style="animation-delay:-4s" transform="translate(352 700) scale(-1.4 1.4)"><use href="#pt"/></g>
+</svg>
+
+<section id="splash" class="scr on">
+  <div class="logo"><div class="a">SUNSHINE</div><div class="b">Syndicate</div><div class="c">MOBILE</div></div>
+  <div class="press">Tippen zum Starten</div>
+</section>
+
+<section id="loading" class="scr">
+  <div class="logo"><div class="a">SUNSHINE</div><div class="b">Syndicate</div><div class="c">MOBILE</div></div>
+  <div class="load">
+    <div class="tip" id="tip"></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="row"><span id="stat"><span class="spin"></span>Initialisiere Engine …</span><span id="pct">0 %</span></div>
+  </div>
+</section>
+
+<section id="menu" class="scr">
+  <div class="mhead"><div><div class="a">SUNSHINE</div><div class="b">Syndicate</div></div><div class="prof">Spieler<b id="pname">Rico Vance</b></div></div>
+  <nav>
+    <button class="big" data-a="play">Spiel starten<small>Story-Modus · Kapitel 1</small></button>
+    <button class="off" data-a="cont">Fortsetzen<small>Kein Spielstand vorhanden</small></button>
+    <button data-a="online">Online<small>Server: EU-West</small></button>
+    <button data-a="char">Charakter</button>
+    <button data-a="set">Einstellungen</button>
+    <button data-a="quit">Beenden</button>
+  </nav>
+  <div class="foot"><span><span class="dot"></span>Online · 2.481.904 Spieler</span><span>v1.0.3</span></div>
+</section>
+
+<div class="sheet" id="sSet">
+  <h2>Einstellungen</h2>
+  <div class="opt"><span>Grafik</span><div class="seg" data-k="gfx"><button>Niedrig</button><button>Mittel</button><button>Hoch</button><button>Ultra</button></div></div>
+  <div class="opt"><span>Bildrate</span><div class="seg" data-k="fps"><button>30</button><button>60</button><button>120</button></div></div>
+  <div class="opt"><span>Raytracing</span><button class="tg" data-k="rt"></button></div>
+  <div class="opt"><span>Helligkeit</span><input type="range" min="40" max="140" data-k="bright"></div>
+  <div class="opt"><span>Musik</span><input type="range" min="0" max="100" data-k="music"></div>
+  <div class="opt"><span>Empfindlichkeit</span><input type="range" min="1" max="10" data-k="sens"></div>
+  <div class="opt"><span>Vibration</span><button class="tg" data-k="vib"></button></div>
+  <div class="opt"><span>Untertitel</span><button class="tg" data-k="sub"></button></div>
+  <div class="opt"><span>Sprache</span><div class="seg" data-k="lang"><button>Deutsch</button><button>English</button></div></div>
+  <button class="close" data-close>Speichern</button>
+</div>
+<div class="sheet" id="sChar">
+  <h2>Charakter</h2>
+  <div class="chars" id="chars"></div>
+  <button class="close" data-close>Fertig</button>
+</div>
+<div class="sheet" id="sOnline">
+  <h2>Online</h2>
+  <div class="opt"><span>Region</span><div class="seg" data-k="region"><button>EU-West</button><button>EU-Nord</button><button>US-Ost</button></div></div>
+  <div class="opt"><span>Crossplay</span><button class="tg" data-k="cross"></button></div>
+  <div class="opt"><span>Sprach-Chat</span><button class="tg" data-k="voice"></button></div>
+  <button class="close" data-close>Fertig</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<section id="prank" class="scr">
+  <div class="start"><span class="spin"></span>Spiel wird gestartet …</div>
+  <div class="msg">REINGELEGT!</div>
+  <svg id="hand" viewBox="0 0 300 440">
+    <g stroke="#6b3a22" stroke-width="5" stroke-linejoin="round">
+      <rect x="88" y="330" width="134" height="120" fill="#2b1140"/>
+      <rect x="82" y="322" width="146" height="26" rx="6" fill="#ff3d8b"/>
+      <rect x="72" y="170" width="176" height="168" rx="46" fill="#e8b08a"/>
+      <rect x="118" y="14" width="60" height="210" rx="30" fill="#efbb95"/>
+      <rect x="132" y="26" width="32" height="40" rx="14" fill="#f8d9c4" stroke-width="3"/>
+      <path d="M132 118 h30 M134 128 h26" stroke-width="3" fill="none"/>
+      <rect x="70" y="140" width="56" height="76" rx="28" fill="#e8b08a"/>
+      <rect x="172" y="146" width="54" height="72" rx="27" fill="#e8b08a"/>
+      <rect x="220" y="168" width="40" height="62" rx="20" fill="#e8b08a"/>
+      <rect x="54" y="238" width="140" height="50" rx="25" fill="#efbb95" transform="rotate(-8 124 263)"/>
+      <path d="M82 196 q16 8 32 0 M184 198 q14 8 28 0 M228 214 q10 6 20 0" stroke-width="3" fill="none"/>
+    </g>
+  </svg>
+  <button id="again">Zurück zum Menü</button>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS="http://www.w3.org/2000/svg";
+const add=(g,tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);g.appendChild(e);return e};
+
+// Szene aufbauen
+for(let i=0;i<60;i++)add($("#stars"),"circle",{cx:Math.random()*400,cy:Math.random()*260,r:Math.random()*1.3+.3,fill:"#fff",opacity:Math.random()*.7+.2});
+for(let i=0;i<7;i++)add($("#stripes"),"rect",{x:80,y:470+i*9,width:240,height:2+i*.9});
+let x=0;while(x<400){const w=14+Math.random()*26,h=40+Math.random()*90;add($("#sky2"),"rect",{x,y:528-h,width:w,height:h});x+=w+2}
+x=0;while(x<400){const w=10+Math.random()*22,h=20+Math.random()*60;add($("#sky1"),"rect",{x,y:528-h,width:w,height:h});
+  for(let k=0;k<4;k++)if(Math.random()<.5)add($("#sky1"),"rect",{x:x+3+Math.random()*(w-6),y:528-h+6+Math.random()*(h-10),width:2,height:3,fill:"#ffcf6b",opacity:.8});x+=w+3}
+for(let i=0;i<14;i++){const w=120-i*7;add($("#refl"),"rect",{x:200-w/2,y:536+i*8,width:w,height:2.5,rx:1})}
+
+// Einstellungen
+const D={gfx:2,fps:1,rt:true,bright:100,music:60,sens:5,vib:true,sub:true,lang:0,region:0,cross:true,voice:false,char:0};
+let S={...D};try{Object.assign(S,JSON.parse(localStorage.getItem("ssm")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("ssm",JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)};
+const applyB=()=>{$("#scene").style.opacity=Math.min(1,S.bright/100);document.body.style.filter=S.bright>100?`brightness(${S.bright/100})`:""};
+$$(".seg").forEach(g=>{const k=g.dataset.k,bs=[...g.children];const r=()=>bs.forEach((b,i)=>b.classList.toggle("sel",i===S[k]));
+  bs.forEach((b,i)=>b.onclick=()=>{S[k]=i;r();save()});r()});
+$$(".tg").forEach(b=>{const k=b.dataset.k;const r=()=>b.classList.toggle("sel",!!S[k]);b.onclick=()=>{S[k]=!S[k];r();save()};r()});
+$$("input[type=range]").forEach(i=>{const k=i.dataset.k;i.value=S[k];i.oninput=()=>{S[k]=+i.value;save();if(k==="music"&&mg)mg.gain.value=S.music/100*.5;if(k==="bright")applyB()}});
+applyB();
+const CH=[["Rico Vance","Ex-Bootsschmuggler"],["Luz Marín","Fluchtwagenfahrerin"],["Dex Cole","Hacker aus Palm Bay"],["Nia Brooks","Kopfgeldjägerin"]];
+const rc=()=>{$("#chars").innerHTML=CH.map((c,i)=>`<button class="char${i===S.char?" sel":""}" data-i="${i}"><b>${c[0]}</b><em>${c[1]}</em></button>`).join("");$("#pname").textContent=CH[S.char][0]};
+$("#chars").onclick=e=>{const b=e.target.closest(".char");if(b){S.char=+b.dataset.i;save();rc()}};rc();
+const open=id=>{$$(".sheet").forEach(s=>s.classList.toggle("on",s.id===id))};
+$$("[data-close]").forEach(b=>b.onclick=()=>{open("");toast("Gespeichert")});
+
+// Audio
+let ac,mg,mus;
+const initAudio=()=>{try{ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=S.music/100*.5;mg.connect(ac.destination)}catch(e){}};
+const startMusic=()=>{if(!ac||mus)return;const bass=[45,45,41,41,48,48,43,43],chords=[[57,60,64],[53,57,60],[60,64,67],[55,59,62]];let step=0,next=ac.currentTime+.1;const sp=60/96/2;
+  const f=m=>440*2**((m-69)/12);
+  const note=(m,t,d,type,v,lp)=>{const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();o.type=type;o.frequency.value=f(m);fl.type="lowpass";fl.frequency.value=lp;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(fl).connect(g).connect(mg);o.start(t);o.stop(t+d+.05)};
+  mus=setInterval(()=>{while(next<ac.currentTime+.3){const bar=Math.floor(step/8)%8;note(bass[bar]-12,next,sp*.9,"sawtooth",.35,500);
+    if(step%8===0)chords[Math.floor(step/16)%4].forEach(m=>note(m,next,sp*15,"triangle",.07,1800));
+    if(step%2===1)note(chords[Math.floor(step/16)%4][(step>>1)%3]+12,next,sp*.8,"square",.04,2500);step++;next+=sp}},100)};
+const stopMusic=()=>{clearInterval(mus);mus=null};
+
+// Lachen synthetisch erzeugen
+const laugh=()=>{if(!ac)return;const now=ac.currentTime;const comp=ac.createDynamicsCompressor();const out=ac.createGain();out.gain.value=2.2;comp.connect(out).connect(ac.destination);
+  const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  const voice=(t0,p0,bouts,amp)=>{const o=ac.createOscillator();o.type="sawtooth";const n=ac.createBufferSource();n.buffer=nb;n.loop=true;
+    const env=ac.createGain();env.gain.value=0;const mix=ac.createGain();mix.gain.value=1;
+    [[750,4],[1150,6],[2600,8]].forEach(([fq,q],j)=>{const b=ac.createBiquadFilter();b.type="bandpass";b.frequency.value=fq;b.Q.value=q;const g=ac.createGain();g.gain.value=[1,.7,.25][j];o.connect(b).connect(g).connect(mix)});
+    const nf=ac.createBiquadFilter();nf.type="bandpass";nf.frequency.value=1500;nf.Q.value=.8;const ng=ac.createGain();ng.gain.value=.35;n.connect(nf).connect(ng).connect(mix);
+    mix.connect(env).connect(comp);let t=t0;
+    for(let b=0;b<bouts;b++){const syl=6+Math.floor(Math.random()*5);let p=p0*(1+Math.random()*.15);
+      for(let s=0;s<syl;s++){const d=.13+Math.random()*.06+s*.008;o.frequency.setValueAtTime(p,t);o.frequency.linearRampToValueAtTime(p*.82,t+d*.7);
+        env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(amp,t+.02);env.gain.setValueAtTime(amp*.9,t+d*.45);env.gain.linearRampToValueAtTime(0,t+d*.8);t+=d;p*=.965}
+      t+=.12;env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(amp*.25,t+.3);env.gain.linearRampToValueAtTime(0,t+.38);t+=.45}
+    o.start(t0);n.start(t0);o.stop(t+.1);n.stop(t+.1)};
+  [[0,260,3,.5],[.15,180,3,.45],[.3,330,3,.35],[.05,140,3,.4],[.45,230,3,.35],[.25,390,2,.25]].forEach(v=>voice(now+v[0],v[1],v[2],v[3]))};
+
+// Ladebalken: ca. 2 Minuten, mit Hängern
+const KF=[[0,0],[6,4],[14,11],[22,13],[30,24],[44,37],[52,39],[62,52],[70,55],[84,71],[96,84],[106,90],[113,96],[118,99],[121,100]];
+const STAT=[[0,"Initialisiere Engine"],[8,"Lade Stadtteil Palm Bay"],[22,"Kompiliere Shader"],[40,"Lade Fahrzeuge und Boote"],[55,"Baue Straßenverkehr auf"],[70,"Lade Wetter und Lichtstimmung"],[84,"Synchronisiere Online-Server"],[96,"Fast fertig"]];
+const TIPS=["Mit dem <b>Speedboot</b> bist du entlang der Küste schneller als jedes Polizeiauto.","Tankstellen sind bis Mitternacht geöffnet – danach wird’s teuer.","Halte dich nachts von <b>Mangrove Point</b> fern, wenn deine Fahndungsstufe hoch ist.","Gutes Wetter lockt mehr Touristen an den Strand. Mehr Touristen, mehr Zeugen.","Kaufe dir früh eine <b>Garage</b>, sonst wird dein Auto abgeschleppt.","Wechsle Kleidung, um nach einem Coup weniger aufzufallen.","Am Hafen von <b>Palm Bay</b> gibt es Jobs für Fahrer, die keine Fragen stellen."];
+let t0,taps=0,skip=0,ti=0;
+const prog=s=>{for(let i=1;i<KF.length;i++)if(s<=KF[i][0]){const[a,pa]=KF[i-1],[b,pb]=KF[i];return pa+(pb-pa)*(s-a)/(b-a)}return 100};
+const tipNext=()=>{const e=$("#tip");e.style.opacity=0;setTimeout(()=>{e.innerHTML=TIPS[ti++%TIPS.length];e.style.opacity=1},500)};
+const show=id=>{$$(".scr").forEach(s=>s.classList.toggle("on",s.id===id));document.body.classList.toggle("menu",id==="menu")};
+const startLoad=()=>{show("loading");t0=performance.now();tipNext();const tt=setInterval(tipNext,7000);
+  const tick=()=>{const s=(performance.now()-t0)/1000+skip,p=Math.min(100,prog(s));$("#fill").style.width=p+"%";$("#pct").textContent=Math.floor(p)+" %";
+    let st=STAT[0][1];for(const[a,b]of STAT)if(p>=a)st=b;$("#stat").innerHTML=`<span class="spin"></span>${st} …`;
+    if(p>=100){clearInterval(tt);setTimeout(()=>{show("menu");startMusic()},700)}else requestAnimationFrame(tick)};tick()};
+// Geheim: 5x auf die Prozentzahl tippen springt fast ans Ende
+$("#pct").onclick=()=>{if(++taps>=5){taps=0;skip=Math.max(skip,116-(performance.now()-t0)/1000)}};
+
+$("#splash").onclick=()=>{initAudio();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}try{screen.orientation?.lock?.("portrait").catch(()=>{})}catch(e){}startLoad()};
+
+$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
+  if(a==="play")prank();else if(a==="set")open("sSet");else if(a==="char")open("sChar");else if(a==="online")open("sOnline");
+  else if(a==="cont")toast("Kein Spielstand gefunden");else if(a==="quit")toast("Beenden ist im Story-Modus nicht möglich")};
+
+const prank=()=>{open("");stopMusic();show("prank");const p=$("#prank");p.classList.remove("go");
+  setTimeout(()=>{p.classList.add("go");laugh();setTimeout(laugh,5200);if(S.vib)try{navigator.vibrate?.([200,100,200,100,600])}catch(e){}},1800)};
+$("#again").onclick=()=>{$("#prank").classList.remove("go");show("menu");startMusic()};
+}
+</script>
+</body>
+</html>
