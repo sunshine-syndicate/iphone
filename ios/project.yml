@@ -1,0 +1,23 @@
+name: Sunshine
+options:
+  bundleIdPrefix: de.stockey
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  Sunshine:
+    type: application
+    platform: iOS
+    sources: [Sunshine]
+    info:
+      path: Sunshine/Info.plist
+      properties:
+        CFBundleDisplayName: Sunshine Syndicate
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: de.stockey.sunshine
+      TARGETED_DEVICE_FAMILY: "1"
+      GENERATE_INFOPLIST_FILE: NO

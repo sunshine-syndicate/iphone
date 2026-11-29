@@ -1,0 +1,26 @@
+SUNSHINE SYNDICATE – Prank-App für Android und iPhone
+=====================================================
+
+1) Auf github.com ein neues, leeres Repository anlegen (z. B. "sunshine-prank").
+2) Den kompletten Inhalt dieses ZIPs hochladen ("Add file" > "Upload files"),
+   inklusive des Ordners ".github" (ggf. Ordner per Drag & Drop ins Browserfenster ziehen).
+3) Unter "Actions" läuft automatisch "Apps bauen" (ca. 5–10 Minuten).
+4) Danach unter "Releases" > "latest":
+   - SunshineSyndicate.apk               -> Android
+   - SunshineSyndicate-unsigniert.ipa    -> iPhone
+
+ANDROID
+- APK aufs Handy laden, öffnen, "Installation aus unbekannten Quellen" erlauben.
+
+IPHONE
+- Apple lässt unsignierte Apps nicht direkt installieren.
+- Die .ipa mit "Sideloadly" (Windows-Programm) und deiner Apple-ID aufs iPhone
+  übertragen. Mit kostenloser Apple-ID läuft die App 7 Tage, dann neu übertragen.
+- Auf dem iPhone: Einstellungen > Allgemein > VPN & Geräteverwaltung > dem Entwickler vertrauen,
+  ab iOS 16 zusätzlich Einstellungen > Datenschutz & Sicherheit > Entwicklermodus einschalten.
+- Einfachere Alternative ohne Installation: Die Web-Version (web/index.html bzw. den
+  Artefakt-Link) in Safari öffnen > Teilen > "Zum Home-Bildschirm". Startet dann im Vollbild
+  wie eine App.
+
+TESTEN
+- 5x auf die Prozentzahl beim Ladebalken tippen = Ladebalken springt fast ans Ende.
