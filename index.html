@@ -42,7 +42,7 @@ body.menu #scene{filter:blur(3px) brightness(.55) saturate(1.2)}
 #pct{font-weight:700;color:var(--ink);padding:6px 0 6px 20px}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--sun);border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
-#splash{display:flex;align-items:flex-end;justify-content:center;padding-bottom:12vh}
+#splash.on{display:flex}#splash{align-items:flex-end;justify-content:center;padding-bottom:12vh}
 .press{font:700 22px "Barlow Condensed";letter-spacing:.2em;text-transform:uppercase;animation:blink 1.4s ease-in-out infinite;text-shadow:0 2px 8px #000}
 @keyframes blink{50%{opacity:.25}}
 .mhead{position:absolute;top:calc(5vh + env(safe-area-inset-top));left:7vw;right:7vw;display:flex;align-items:center;justify-content:space-between}
